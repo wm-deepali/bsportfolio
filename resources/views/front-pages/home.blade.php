@@ -1,1213 +1,615 @@
 @extends('layouts.app')
 
+@section('title', 'Home')
+
+@push('styles')
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            height: 85%;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 50%;
+            text-align: center;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal img {
+            max-width: 100%;
+            border-radius: 5px;
+        }
+
+        .modal-content button {
+            background: #0094f4;
+            border: none;
+            color: #fff;
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            padding: 12px 30px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 540px) {
+            .modal-content {
+                width: 85%;
+                height: 90%;
+                overflow: auto;
+            }
+        }
+    </style>
+@endpush
 
 @section('content')
 
-    <!-- ========================= -->
-    <!-- HERO SLIDER -->
-    <!-- ========================= -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Request a Callback</h2>
+            
+            <form action="{{ route('callback.enquiry') }}" method="POST" class="contact-form">
 
-    <section class="hero-slider">
+                @csrf
 
-        <div class="swiper heroSwiper">
+                <input type="hidden" name="form_type" value="popup">
 
-            <div class="swiper-wrapper">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="form-group">
+                            <input class="form-control" id="popup_name" name="name" placeholder="Name" type="text"
+                                value="{{ old('name') }}">
 
-                @foreach($sliders as $slider)
-
-                    <div class="swiper-slide">
-
-                        <div class="hero-image">
-
-                            <img src="{{ !empty($slider->image)
-    ? asset('storage/' . $slider->image)
-    : asset('images/default-slider.jpg') }}"
-     alt="{{ $slider->heading ?? 'Slider Image' }}">
-
+                            @error('name')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
                         </div>
+                    </div>
+                </div>
 
-                        <div class="hero-overlay"></div>
+                <div class="row">
 
-                        <div class="container hero-content">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input class="form-control" id="popup_email" name="email" placeholder="Email*" type="email"
+                                value="{{ old('email') }}">
 
-                            <div class="hero-text-wrap">
-
-                                <div class="hero-subtitle">
-                                    {{ $slider->subtitle ?? ""}}
-                                </div>
-
-                                <h1 class="hero-title">
-                                    {{ $slider->heading ?? ""}}
-                                </h1>
-
-                                <p class="hero-desc">
-                                    {{ $slider->description ?? ""}}
-                                </p>
-
-                                <a href="{{ $slider->button_link ?? '#' }}" class="hero-main-btn">
-
-                                    {{ $slider->button_text ?? ""}}
-
-                                    <i class="fa-solid fa-arrow-right"></i>
-
-                                </a>
-
-                            </div>
-
+                            @error('email')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
                         </div>
-
                     </div>
 
-                @endforeach
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input class="form-control" id="popup_phone" name="phone" placeholder="Phone" type="text"
+                                value="{{ old('phone') }}">
 
-            </div>
-
-
-            <!-- PAGINATION -->
-
-            <div class="hero-pagination-wrap">
-
-                <div class="swiper-pagination"></div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- about us section -->
-    <!-- ========================= -->
-    <!-- ABOUT SECTION -->
-    <!-- ========================= -->
-
-    <section class="about-section">
-
-        <div class="container">
-
-            <div class="row justify-content-center">
-
-                <div class="col-lg-6">
-
-                    <!-- IMAGE -->
-
-                    <div class="about-image" style="background-image: url('{{ isset($homeAboutSection) && $homeAboutSection->image
-        ? asset('storage/' . $homeAboutSection->image)
-        : asset('images/about.jpg') }}');">
-
-                        <!-- AWARD BOX -->
-
-                        <div class="award-box">
-
-                            <!-- ICON -->
-
-                            <div class="award-icon">
-
-                                <i class="{{ $homeAboutSection->award_icon ?? 'fa-regular fa-star' }}"></i>
-
-                            </div>
-
-                            <!-- TEXT -->
-
-                            <h3>
-
-                                {!! nl2br($homeAboutSection->award_title ?? 'Best Awarded <br> Company') !!}
-
-                            </h3>
-
+                            @error('phone')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
                         </div>
-
                     </div>
 
                 </div>
 
-                <!-- RIGHT CONTENT -->
+                <div class="row">
 
-                <div class="col-lg-6">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <select class="form-control" id="popup_country" name="country"
+                                style="height: 50px;border-radius: 0px; box-shadow: none; border: 1px solid #e7e7e7;color: #555;">
 
-                    <div class="x-about-content">
+                                <option value="">Select Country</option>
 
-                        <!-- SUBTITLE -->
+                                <option value="India" {{ old('country') == 'India' ? 'selected' : '' }}>
+                                    India
+                                </option>
 
-                        <div class="x-subtitle-wrap">
+                            </select>
 
-                            <span class="x-subtitle-dot"></span>
+                            @error('country')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
 
-                            <span class="x-subtitle-text">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <select class="form-control" id="popup_state" name="state"
+                                style="height: 50px;border-radius: 0px; box-shadow: none; border: 1px solid #e7e7e7;color: #555;">
 
-                                {{ $homeAboutSection->sub_heading ?? 'Since 1986' }}
+                                <option value="">Select State</option>
 
+                                <option value="Uttar Pradesh" {{ old('state') == 'Uttar Pradesh' ? 'selected' : '' }}>
+                                    Uttar Pradesh
+                                </option>
+
+                                <option value="Maharashtra" {{ old('state') == 'Maharashtra' ? 'selected' : '' }}>
+                                    Maharashtra
+                                </option>
+
+                                <option value="Bihar" {{ old('state') == 'Bihar' ? 'selected' : '' }}>
+                                    Bihar
+                                </option>
+
+                                <option value="Punjab" {{ old('state') == 'Punjab' ? 'selected' : '' }}>
+                                    Punjab
+                                </option>
+
+                            </select>
+
+                            @error('state')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <select class="form-control" id="popup_city" name="city"
+                                style="height: 50px;border-radius: 0px; box-shadow: none; border: 1px solid #e7e7e7;color: #555;">
+
+                                <option value="">Select City</option>
+
+                                <option value="Lucknow" {{ old('city') == 'Lucknow' ? 'selected' : '' }}>
+                                    Lucknow
+                                </option>
+
+                                <option value="Noida" {{ old('city') == 'Noida' ? 'selected' : '' }}>
+                                    Noida
+                                </option>
+
+                                <option value="Kanpur" {{ old('city') == 'Kanpur' ? 'selected' : '' }}>
+                                    Kanpur
+                                </option>
+
+                                <option value="Delhi" {{ old('city') == 'Delhi' ? 'selected' : '' }}>
+                                    Delhi
+                                </option>
+
+                            </select>
+
+                            @error('city')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="form-group comments">
+
+                            <textarea class="form-control" id="popup_message" name="message"
+                                placeholder="Tell Us About Project *">{{ old('message') }}</textarea>
+
+                            @error('message')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}">
+                        </div>
+
+                        @error('g-recaptcha-response')
+                            <span class="text-danger d-block mt-2">
+                                {{ $message }}
                             </span>
+                        @enderror
+                    </div>
+                </div>
 
-                        </div>
+                <div class="col-md-12" style="margin-top: 10px;">
+                    <div class="row">
+                        <button type="submit">
+                            Send Message
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
 
-                        <!-- TITLE -->
+            </form>
 
-                        <h2 class="x-about-title">
+        </div>
+    </div>
 
-                            {!! nl2br($homeAboutSection->heading ?? 'Premium Plywood & <br> Modern Interior Solutions.') !!}
-
-                        </h2>
-
-                        <!-- DESCRIPTION -->
-
-                        <div class="x-about-desc">
-
-                            {!! $homeAboutSection->description ?? '' !!}
-
-                        </div>
-
-                        <!-- FEATURES -->
-
-                        <div class="row g-4">
-
-                            @foreach($homeAboutFeatures as $feature)
-
-                                <div class="col-md-6">
-
-                                    <div class="x-feature-box">
-
-                                        <div class="x-feature-icon">
-
-                                            <i class="{{ $feature->icon ?? ""}}"></i>
-
+    <!-- Start Banner 
+                        ============================================= -->
+    <div class="banner-area">
+        <div id="bootcarousel" class="carousel slide animate_text" data-ride="carousel">
+            <!-- Wrapper for slides -->
+            <div class="carousel-inner heading-uppercase text-dark">
+                <div class="item active bg-cover" style="background-image: url({{ asset('assets/img/banner/laptop.png') }});">
+                    <div class="box-table">
+                        <div class="box-cell">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="content">
+                                            <h1 data-animation="animated slideInLeft">B.S. PORTFOLIO HELPING YOU ACHIEVE
+                                                FINANCIAL FREEDOM THROUGH SMART INVESTMENTS</h1>
+                                            <p data-animation="animated slideInUp">
+                                                B.S. Portfolio Management Services is a dedicated financial consulting firm
+                                                committed to ensuring clients' holistic growth and long term success.
+                                            </p>
+                                            <a data-animation="animated slideInUp" class="btn btn-theme effect btn-md"
+                                                href="about-us.html">Read more</a>
                                         </div>
-
-                                        <h5>
-
-                                            {{ $feature->title ?? ""}}
-
-                                        </h5>
-
                                     </div>
-
                                 </div>
-
-                            @endforeach
-
+                            </div>
                         </div>
-
                     </div>
-
+                </div>
+                <div class="item bg-cover" style="background-image: url({{ asset('assets/img/banner/coffi.jpg') }});">
+                    <div class="box-table">
+                        <div class="box-cell">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="content">
+                                            <h1 data-animation="animated slideInLeft">EXPERT MUTUAL FUND SOLUTIONS FOR A
+                                                SECURE FUTURE</h1>
+                                            <p data-animation="animated slideInUp">
+                                                Transforming Your Financial Future Through Personalized Guidance and
+                                                Strategic Planning.
+                                            </p>
+                                            <a data-animation="animated slideInUp" class="btn btn-theme effect btn-md"
+                                                href="about-us.html">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
+            <!-- End Wrapper for slides -->
 
+            <!-- Left and right controls -->
+            <a class="left carousel-control" href="#bootcarousel" data-slide="prev">
+                <i class="fa fa-angle-left"></i>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="right carousel-control" href="#bootcarousel" data-slide="next">
+                <i class="fa fa-angle-right"></i>
+                <span class="sr-only">Next</span>
+            </a>
         </div>
+    </div>
+    <!-- End Banner -->
 
-    </section>
 
-
-    <!-- coutner -->
-
-    <!-- ========================= -->
-    <!-- COUNTER SECTION -->
-    <!-- ========================= -->
-
-    <section class="counter-section">
-
+    <!-- Start Our About
+                        ============================================= -->
+    <div class="about-area full-width inc-shadow mt default-padding bottom-less">
         <div class="container">
+            <div class="row">
+                <!-- Start About -->
+                <div class="about-content content-left">
+                    <div class="col-md-6 info">
+                        <h4>About Us</h4>
+                        <h2>30+ years' of experience, We offer Expert and Professional Financial Services</h2>
+                        <p>
+                            For more than 30 years, we have been helping clients make confident financial decisions through
+                            expert investment strategies,
+                            personalized portfolio solutions,
+                            and dedicated financial guidance focused on long-term success and wealth growth</p>
 
-            <div class="row g-4">
-
-                @foreach($counters as $counter)
-
-                    <div class="col-lg-3 col-md-6 col-6">
-
-                        <div class="counter-box">
-
-                            <div class="counter-top">
-
-                                <i class="{{ $counter->icon ?? "" }}"></i>
-
-                                <span>
-
-                                    {{ $counter->title ?? "" }}
-
-                                </span>
-
-                            </div>
-
-                            <h2 class="counter-number">
-
-                                <span class="counter" data-target="{{ $counter->counter_value }}">
-
-                                    0
-
-                                </span>
-
-                                <small>
-
-                                    {{ $counter->counter_suffix ?? "" }}
-
-                                </small>
-
-                            </h2>
-
-                        </div>
-
+                        <a href="https://bsportfolio.com/new-html/about-us.html" class="btn btn-theme effect btn-md"
+                            data-animation="animated slideInUp">Read More</a>
+                        <a class="btn btn-md btn-contact" href="tel:919839900475"><i class="fas fa-phone"></i> +91
+                            9839900475</a>
                     </div>
+                    <div class="col-md-6 thumb">
+                        <img src="{{ asset('assets/img/about/expert.jpg') }}" alt="Thumb">
+                    </div>
+                </div>
+                <!-- End About -->
 
-                @endforeach
-
+                <!-- Start Our Features -->
+                <div class="col-md-12 text-center about-items">
+                    <div class="row">
+                        <!-- Single Item -->
+                        <div class="col-md-3 col-sm-6 single-item">
+                            <div class="item">
+                                <a href="#">
+                                    <i class="flaticon-fit"></i>
+                                    <h5>Fast Process</h5>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="col-md-3 col-sm-6 single-item">
+                            <div class="item">
+                                <a href="#">
+                                    <i class="flaticon-target"></i>
+                                    <h5>Future Wealth</h5>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Single Item -->
+                        <!-- End Single Item -->
+                        <div class="col-md-3 col-sm-6 single-item">
+                            <div class="item">
+                                <a href="#">
+                                    <i class="flaticon-chart"></i>
+                                    <h5> financial Planning</h5>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="col-md-3 col-sm-6 single-item">
+                            <div class="item">
+                                <a href="#">
+                                    <i class="flaticon-customer-service"></i>
+                                    <h5>24/7 Live Support</h5>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                    </div>
+                </div>
+                <!-- End Our Features -->
             </div>
-
         </div>
+    </div>
+    <!-- End Our About -->
 
-    </section>
-
-
-    <!-- service section -->
-    <section class="service-section" id="serviceSection">
-
+    <!-- Start Services 
+                        ============================================= -->
+    <div class="services-area default-padding text-light  bottom-less shadow dark bg-fixed"
+        style="background-image: url({{ asset('assets/img/banner/bg.png') }});">
         <div class="container">
-
-            <!-- BG TEXT -->
-
-            <div class="bg-text">
-                Services
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="site-heading text-center">
+                        <h2>Our Services</h2>
+                        <p>
+                            With a decade of experience, we prioritize your unique goals, ensuring a secure and prosperous
+                            future.
+                        </p>
+                    </div>
+                </div>
             </div>
+            <div class="row">
+                <div class="services-items text-center">
 
+                    @forelse($services as $service)
 
-            <!-- SECTION HEADER -->
+                        <div class="col-md-4 col-sm-6 equal-height">
+                            <div class="item">
 
-            <div class="section-header text-center">
-
-                <span>
-                    WHAT WE DO
-                </span>
-
-                <h2>
-                    What we offer for you
-                </h2>
-
-            </div>
-
-
-
-            <!-- SERVICES ROW -->
-
-            <div class="row g-4">
-
-                @foreach($categories as $category)
-
-                    <div class="col-lg-3 col-md-6">
-
-                        <a href="{{ route('product.details', $category->slug) }}"
-                            class="text-decoration-none text-dark d-block">
-
-                            <div class="service-card">
-
-                                  <img src="{{ !empty($category->image)
-    ? asset('storage/' . $category->image)
-    : asset('images/default-category.jpg') }}"
-     alt="{{ $category->name ?? 'Category Image' }}">
-
-                                <div class="overlay"></div>
-
-                                <div class="card-content">
-
-                                    <h3>{{ $category->name ?? ""}}</h3>
-
-                                    <div class="arrow-btn">
-                                        ↗
+                                @if($service->icon)
+                                    <div class="icon">
+                                        <i class="{{ $service->icon }}"></i>
                                     </div>
+                                @endif
 
-                                </div>
+                                <div class="info">
 
-                                <p>
-                                    {{ $category->short_description ?? ""}}
-                                </p>
+                                    <h4>{{ $service->title }}</h4>
 
-                            </div>
+                                    <p>
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($service->short_description), 120) }}
+                                    </p>
 
-                        </a>
-
-                    </div>
-
-                @endforeach
-
-            </div>
-
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- WHY CHOOSE SECTION -->
-    <!-- ========================= -->
-
-    <section class="why-choose-section">
-
-        <div class="container-fluid px-lg-5">
-
-            <!-- TOP -->
-
-            <div class="row align-items-center justify-content-center">
-
-                <div class="col-lg-12 text-center">
-
-                    <div class="mini-title justify-content-center">
-
-                        {{ $whyChooseSection->sub_heading ?? 'Since 1986' }}
-
-                    </div>
-
-                    <h2 class="main-title">
-
-                        {{ $whyChooseSection->heading ?? 'Why Choose Us' }}
-
-                    </h2>
-
-                </div>
-
-                <div class="col-lg-9 text-center">
-
-                    <div class="top-desc text-center">
-
-                        {!! $whyChooseSection->description ?? '' !!}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- MAIN CONTENT -->
-
-            <div class="row align-items-center pt-4">
-
-                <!-- LEFT -->
-
-                <div class="col-lg-4">
-
-                    @foreach($whyChooseFeatures->where('position', 'left') as $feature)
-
-                        <div class="feature-box">
-
-                            <div class="feature-icon">
-
-                                <i class="{{ $feature->icon ?? ""}}"></i>
-
-                            </div>
-
-                            <div class="feature-content">
-
-                                <h3>
-
-                                    {{ $feature->title ?? "" }}
-
-                                </h3>
-
-                                <p>
-
-                                    {{ $feature->description ?? ""}}
-
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    @endforeach
-
-                </div>
-
-                <!-- CENTER IMAGE -->
-
-                <div class="col-lg-4">
-
-                    <div class="feature-image-wrapper">
-
-                        <div class="main-feature-img">
-
-                            <img src="{{ isset($whyChooseSection) && $whyChooseSection->main_image
-        ? asset('storage/' . $whyChooseSection->main_image)
-        : asset('images/workshop-main.png') }}" alt="Main Image">
-
-                        </div>
-
-                        <div class="overlap-feature-img">
-
-                            <img src="{{ isset($whyChooseSection) && $whyChooseSection->small_image
-        ? asset('storage/' . $whyChooseSection->small_image)
-        : asset('images/about.jpg') }}" alt="Small Image">
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- RIGHT -->
-
-                <div class="col-lg-4">
-
-                    @foreach($whyChooseFeatures->where('position', 'right') as $feature)
-
-                        <div class="feature-box">
-
-                            <div class="feature-icon">
-
-                                <i class="{{ $feature->icon ?? ""}}"></i>
-
-                            </div>
-
-                            <div class="feature-content">
-
-                                <h3>
-
-                                    {{ $feature->title ?? ""}}
-
-                                </h3>
-
-                                <p>
-
-                                    {{ $feature->description ?? "" }}
-
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    @endforeach
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- our latest products -->
-
-    <!-- ========================= -->
-    <!-- PRODUCTS SECTION -->
-    <!-- ========================= -->
-
-    <section class="prodcts_wrapper">
-
-        <div class="container-fluid px-lg-5">
-
-            <!-- TOP -->
-
-            <div class="row gy-4 align-items-center justify-content-center">
-
-                <div class="col-lg-12 text-center">
-
-                    <div class="mini-title justify-content-center">
-                        PROCESS
-                    </div>
-
-                    <h2 class="main-title">
-                        Our Latest Products
-                    </h2>
-
-                </div>
-
-                <div class="col-lg-12">
-
-                    <!-- FILTER BUTTONS -->
-
-                    <div class="category-slider-wrapper position-relative px-5 d-none d-md-block">
-
-                        <div class="swiper categorySwiper">
-
-                            <div class="swiper-wrapper buttons_procuts">
-
-                                {{-- All Button --}}
-                                <div class="swiper-slide w-auto">
-                                    <button class="filter-btn activebutton" data-filter="all">
-                                        All
-                                        <sup>{{ str_pad($products->count(), 2, '0', STR_PAD_LEFT) }}</sup>
-                                    </button>
-                                </div>
-
-                                {{-- Dynamic Categories --}}
-                                @foreach($categories as $category)
-
-                                    <div class="swiper-slide w-auto">
-
-                                        <button class="filter-btn"
-                                            data-filter="{{ \Illuminate\Support\Str::slug($category->name) }}">
-
-                                            {{ $category->name ?? ""}}
-
-                                            <sup>
-                                                {{ str_pad($category->products->count(), 2, '0', STR_PAD_LEFT) }}
-                                            </sup>
-
-                                        </button>
-
-                                    </div>
-
-                                @endforeach
-
-                            </div>
-                            
-                            
-                            
-                            
-
-                        </div>
-
-                        <!-- Navigation Buttons -->
-                        <div class="swiper-button-next category-next">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-
-                        <div class="swiper-button-prev category-prev">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </div>
-
-                    </div>
-                    
-                    
-                    {{-- Mobile Filter Toggle Button --}}
-<div class="d-block d-md-none mb-3">
-    <button class="mobile-filter-toggle" id="openFilterDrawer">
-        ☰ Filters
-    </button>
-</div>
-
-{{-- Overlay --}}
-<div class="filter-overlay" id="filterOverlay"></div>
-
-{{-- Right Drawer --}}
-<div class="filter-drawer" id="filterDrawer">
-
-    <div class="drawer-header">
-        <h5>Product Filters</h5>
-        <button class="close-drawer" id="closeFilterDrawer">✕</button>
-    </div>
-
-    <div class="drawer-body">
-
-        <div class="swiper-wrapper buttons_procuts d-block">
-
-            {{-- All Button --}}
-            <div class="swiper-slide w-auto">
-                <button class="filter-btn activebutton" data-filter="all">
-                    All
-                    <sup>{{ str_pad($products->count(), 2, '0', STR_PAD_LEFT) }}</sup>
-                </button>
-            </div>
-
-            {{-- Dynamic Categories --}}
-            @foreach($categories as $category)
-
-                <div class="swiper-slide w-auto">
-
-                    <button class="filter-btn"
-                        data-filter="{{ \Illuminate\Support\Str::slug($category->name) }}">
-
-                        {{ $category->name }}
-
-                        <sup>
-                            {{ str_pad($category->products->count(), 2, '0', STR_PAD_LEFT) }}
-                        </sup>
-
-                    </button>
-
-                </div>
-
-            @endforeach
-
-        </div>
-
-    </div>
-
-</div>
-
-                </div>
-
-            </div>
-
-
-            <!-- GALLERY -->
-            <div class="gallery-wrapper">
-
-                <div class="row g-4">
-
-                    @foreach($products->take(8) as $product)
-
-                        <div class="col-lg-3 col-md-6 gallery-item {{ $product->category->slug }}">
-
-                            <div class="gallery-card" data-images='@json(
-                                $product->images->map(function ($img) {
-                                    return asset("storage/" . $img->image);
-                                })->values()
-                            )'>
-
-                                <img src="{{ asset('storage/' . $product->images->first()->image ?? 'assets/images/default.png') }}"
-                                    alt="{{ $product->name }}">
-
-                                <div class="gallery-overlay">
-
-                                    <div class="gallery-plus-icon">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </div>
-
-                                    <div class="gallery-content">
-
-                                        <h3>{{ $product->category->name ?? ""}}</h3>
-
-                                        <span>{{ $product->name ?? ""}}</span>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    @endforeach
-
-                </div>
-
-  <div class="text-center mt-1">
-
-                    <a href="{{ route('products') }}" style="opacity: 1; display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        padding: 18px 40px;
-        border-radius: 60px;
-        background: var(--primary-color);
-        color: #fff;
-        font-size: 17px;
-        font-weight: 700;">
-
-                        Load More
-
-                        <i class="fa-solid fa-arrow-right"></i>
-
-                    </a>
-
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- packeg section -->
-   <section class="packegs_wrapper">
-
-        <div class="container-fluid px-lg-5">
-
-            <div class="row gy-4">
-
-                <!-- LEFT BOX -->
-                <div class="col-lg-4">
-
-                    <div class="packegs_boxex h-100 d-flex flex-column">
-
-                        <div class="mb-4">
-
-                            <img src="{{ !empty($packageSection->left_logo)
-        ? asset('storage/' . $packageSection->left_logo)
-        : asset('images/top-logo.jpeg') }}" width="145" class="mx-auto d-block">
-
-                        </div>
-
-                        <div class="flex-grow-1">
-
-                            <p>
-
-                                {{ $packageSection->left_description ?? '' }}
-
-                            </p>
-
-                        </div>
-
-                        <div class="packesPurchaseButoon mt-auto">
-
-                            <button type="button" class="btn-primary w-100 mb-2"
-                                onclick="window.location.href='{{ $packageSection->left_contact_link ?? '#' }}'">
-
-                                {{ $packageSection->left_contact_text ?? 'Contact Now' }}
-
-                            </button>
-
-                            <button type="button" class="secondwhatssbutton w-100"
-                                onclick="window.open('{{ $packageSection->left_whatsapp_link ?? '#' }}', '_blank')">
-
-                                {{ $packageSection->left_whatsapp_text ?? 'Whatsapp Now' }}
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- MIDDLE BOX -->
-                <div class="col-lg-4">
-
-                    <div class="packegs_boxex activepackegs h-100 d-flex flex-column">
-
-                        <div class="mini-title text-white mb-2">
-
-                            {{ $packageSection->middle_subtitle ?? 'Pricing Plan' }}
-
-                        </div>
-
-                        <h2 class="main-title text-white mb-4">
-
-                            {{ $packageSection->middle_title ?? 'Choose plan for house interior' }}
-
-                        </h2>
-
-                        <div class="icons_packesSecond flex-grow-1">
-
-                            @if($packageSection->feature_text_1)
-
-                                <a href="#" class="text-white d-flex align-items-center mb-3">
-
-                                    <i class="{{ $packageSection->feature_icon_1 ?? "" }} me-2"></i>
-
-                                    {{ $packageSection->feature_text_1 }}
-
-                                </a>
-
-                            @endif
-
-                            @if($packageSection->feature_text_2)
-
-                                <a href="#" class="text-white d-flex align-items-center mb-3">
-
-                                    <i class="{{ $packageSection->feature_icon_2 ?? "s"}} me-2"></i>
-
-                                    {{ $packageSection->feature_text_2 }}
-
-                                </a>
-
-                            @endif
-
-                            @if($packageSection->feature_text_3)
-
-                                <a href="#" class="text-white d-flex align-items-center mb-3">
-
-                                    <i class="{{ $packageSection->feature_icon_3 ?? ""}} me-2"></i>
-
-                                    {{ $packageSection->feature_text_3 }}
-
-                                </a>
-
-                            @endif
-
-                        </div>
-
-                        <div class="mt-auto">
-
-                            <a href="{{ $packageSection->middle_button_link ?? '#' }}" class="consult-btn w-100">
-
-                                {{ $packageSection->middle_button_text ?? 'Book Consult' }}
-
-                                <span>↗</span>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- RIGHT BOX -->
-                <div class="col-lg-4">
-
-                    <div class="packegs_boxex h-100 d-flex flex-column">
-
-                        <div class="mb-4">
-
-                            <img src="{{ !empty($packageSection->right_logo)
-        ? asset('storage/' . $packageSection->right_logo)
-        : asset('images/hrb-logo.png') }}" width="145" class="mx-auto d-block">
-
-                        </div>
-
-                        <div class="flex-grow-1">
-
-                            <p>
-
-                                {{ $packageSection->right_description ?? '' }}
-
-                            </p>
-
-                        </div>
-
-                        <div class="packesPurchaseButoon mt-auto">
-
-                            <button type="button" class="btn-primary w-100 mb-2"
-                                onclick="window.location.href='{{ $packageSection->right_contact_link ?? '#' }}'">
-
-                                {{ $packageSection->right_contact_text ?? 'Contact Now' }}
-
-                            </button>
-
-                            <button type="button" class="thiedbutton w-100"
-                                onclick="window.open('{{ $packageSection->right_whatsapp_link ?? '#' }}', '_blank')">
-
-                                {{ $packageSection->right_whatsapp_text ?? 'Whatsapp Now' }}
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ========================= -->
-    <!-- TESTIMONIALS -->
-    <!-- ========================= -->
-
-    <section class="testimonials-section">
-
-        <div class="container-fluid px-lg-5">
-
-            <!-- HEADING -->
-
-            <div class="testimonial-mini-title">
-                Testimonials
-            </div>
-
-            <h2 class="testimonial-title">
-
-                What Our Clients Say
-
-            </h2>
-
-
-            <!-- SWIPER -->
-
-            <div class="swiper testimonialsSwiper">
-
-                <div class="swiper-wrapper">
-
-                    @foreach($testimonials as $testimonial)
-
-                        <div class="swiper-slide">
-
-                            <div class="testimonial-card">
-
-                                <div class="quote-icon">
-                                    <i class="fa-solid fa-quote-right"></i>
-                                </div>
-
-                                <p class="testimonial-text">
-
-                                    {{ $testimonial->feedback ?? ""}}
-
-                                </p>
-
-                                <div class="testimonial-user">
-
-                                   @php
-
-    $colors = [
-        '#FF6B6B',
-        '#6C5CE7',
-        '#00B894',
-        '#0984E3',
-        '#E17055',
-        '#D63031',
-        '#00CEC9',
-        '#FDCB6E'
-    ];
-
-    $bgColor = $colors[array_rand($colors)];
-
-@endphp
-
-@if(!empty($testimonial->image))
-
-    <img src="{{ asset('storage/' . $testimonial->image) }}"
-         alt="{{ $testimonial->title }}">
-
-@else
-
-    <div style="
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        background: {{ $bgColor }};
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        font-weight: 700;
-        text-transform: uppercase;
-    ">
-
-        {{ strtoupper(substr($testimonial->title, 0, 1)) }}
-
-    </div>
-
-@endif
-
-                                    <div>
-
-                                        <h4>
-                                            {{ $testimonial->title ?? ""}}
-                                        </h4>
-
-                                        <span>
-                                            {{ $testimonial->designation ?? ""}}
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                                <div class="testimonial-stars">
-
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    @endforeach
-
-                </div>
-
-                <div class="swiper-pagination"></div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- ========================= -->
-    <!-- CLIENT LOGO SECTION -->
-    <!-- ========================= -->
-
-    <section class="client-logo-section">
-
-        <div class="container-fluid px-lg-5">
-
-            <div class="swiper clientLogoSwiper">
-
-                <div class="swiper-wrapper">
-
-                    @foreach($brands as $brand)
-
-                        <div class="swiper-slide">
-
-                            <div class="client-logo-item">
-
-                                <img src="{{ asset('storage/' . $brand->image) }}" alt="{{ $brand->brand_name }}">
-
-                            </div>
-
-                        </div>
-
-                    @endforeach
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ========================= -->
-    <!-- VIDEO SECTION -->
-    <!-- ========================= -->
-
-      <section class="creative-video-section"
-        style="background-image: url('{{ !empty($videoSection->background_image) ? asset('storage/' . $videoSection->background_image) : asset('images/bg-img.jpg') }}');">
-
-        <div class="creative-video-content">
-
-            <!-- SUBTITLE -->
-            <div class="creative-subtitle">
-
-                {{ $videoSection->subtitle ?? 'Premium Plywood & Interior Solutions' }}
-
-            </div>
-
-            <!-- TITLE -->
-            <h2 class="creative-title">
-
-                {{ $videoSection->title ?? 'Creating modern spaces with premium plywood and elegant interiors' }}
-
-            </h2>
-
-            <!-- PLAY BUTTON -->
-            <div class="video-play-wrapper">
-
-                <!-- WAVES -->
-                <span class="video-wave"></span>
-
-                <span class="video-wave wave2"></span>
-
-                <span class="video-wave wave3"></span>
-
-                <!-- BUTTON -->
-                <a href="javascript:void(0)" class="video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal">
-
-                    <i class="fa-solid fa-play"></i>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    {{-- VIDEO MODAL --}}
-    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-
-            <div class="modal-content bg-dark border-0">
-
-                <div class="modal-header border-0">
-
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-
-                </div>
-
-                <div class="modal-body p-0">
-
-                    <div class="ratio ratio-16x9">
-
-                        <iframe src="{{ $videoSection->video_url ?? '' }}" title="Video Player"
-                            allow="autoplay; encrypted-media" allowfullscreen>
-                        </iframe>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ========================= -->
-    <!-- LATEST BLOG SECTION -->
-    <!-- ========================= -->
-    <section class="blog-section py-5">
-        <div class="container">
-            <div class="row justify-content-center text-center mb-5">
-                <div class="col-lg-6">
-                    <div class="x-subtitle-wrap justify-content-center mb-3">
-                        <span class="x-subtitle-dot"></span>
-                        <span class="x-subtitle-text">INSIGHTS</span>
-                    </div>
-                    <h2 class="x-about-title">Latest From Our Blog</h2>
-                    <p class="text-muted">Stay updated with the latest trends and innovations in plywood and interior
-                        design.</p>
-                </div>
-            </div>
-
-            <div class="row g-4">
-
-                @foreach($blogs as $blog)
-
-                    <div class="col-lg-4 col-md-6">
-
-                        <div class="blog-card">
-
-                            <div class="blog-image">
-
-                                <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}">
-
-                                <div class="blog-date">
-
-                                    <span>
-                                        {{ $blog->created_at->format('d') }}
-                                    </span>
-
-                                    <small>
-                                        {{ $blog->created_at->format('M') }}
-                                    </small>
-
-                                </div>
-
-                            </div>
-
-                            <div class="blog-content">
-
-                                <div class="blog-meta">
-
-                                    <span>
-                                        <i class="fa-solid fa-tag"></i>
-                                        Blog
-                                    </span>
-
-                                </div>
-
-                                <h3 class="blog-card-title">
-
-                                    <a href="{{ route('blog.details', $blog->slug) }}">
-                                        {{ $blog->title }}
+                                    <a href="{{ route('service.details', $service->slug) }}">
+                                        Read More
+                                        <i class="fas fa-angle-double-right"></i>
                                     </a>
 
-                                </h3>
-
-                                <p class="blog-text">
-
-                                    {{ \Illuminate\Support\Str::limit(strip_tags($blog->short_description), 120) }}
-
-                                </p>
-
-                                <a href="{{ route('blog.details', $blog->slug) }}" class="blog-btn">
-
-                                    <i class="fa-solid fa-arrow-right"></i>
-
-                                </a>
+                                </div>
 
                             </div>
-
                         </div>
 
-                    </div>
+                    @empty
 
-                @endforeach
+                        <div class="col-md-12">
+                            <p>No services available.</p>
+                        </div>
 
+                    @endforelse
+
+                </div>
             </div>
 
-            <div class="text-center mt-5">
-                <a href="blog.html" class="hero-main-btn">
-                    View All Posts <i class="fa-solid fa-arrow-right"></i>
-                </a>
+        </div>
+    </div>
+    <!-- End Services -->
+
+    <!-- Start Call Back Form
+                        ============================================= -->
+    <div class="callback-area default-padding">
+
+        <div class="container">
+            <div class="row">
+                <!-- Start Form -->
+                <div class="col-md-6">
+                    <div class="side-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="heading">
+                        <h2>Request A Call Back</h2>
+
+                    </div>
+                    <form action="{{ route('callback.enquiry') }}" method="POST" class="contact-form">
+
+    @csrf
+
+    <input type="hidden" name="form_type" value="callback">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="form-group">
+                                    <input class="form-control"
+       id="callback_name"
+       name="name"
+       placeholder="Name"
+       type="text"
+       value="{{ old(session('form_type') == 'callback' ? 'name' : '') }}">
+
+@error('name')
+    @if(session('form_type') == 'callback')
+        <span class="text-danger">{{ $message }}</span>
+    @endif
+@enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                  <input class="form-control"
+       id="callback_email"
+       name="email"
+       placeholder="Email*"
+       type="email"
+       value="{{ old(session('form_type') == 'callback' ? 'email' : '') }}">
+
+@error('email')
+    @if(session('form_type') == 'callback')
+        <span class="text-danger">{{ $message }}</span>
+    @endif
+@enderror
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                  <input class="form-control"
+       id="callback_phone"
+       name="phone"
+       placeholder="Phone"
+       type="text"
+       value="{{ old(session('form_type') == 'callback' ? 'phone' : '') }}">
+
+@error('phone')
+    @if(session('form_type') == 'callback')
+        <span class="text-danger">{{ $message }}</span>
+    @endif
+@enderror
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="g-recaptcha"
+     data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}">
+</div>
+
+@if(session('form_type') == 'callback')
+    @error('g-recaptcha-response')
+        <span class="text-danger">
+            {{ $message }}
+        </span>
+    @enderror
+@endif
+
+                        <div class="col-md-12" style="margin-top: 10px;">
+                            <div class="row">
+                                <button type="submit" name="submit" id="submit">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Alert Message -->
+                        <div class="col-md-12 alert-notification">
+                            <div id="message" class="alert-msg"></div>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Form -->
+                <!-- Start Thumb -->
+                <div class="col-md-6 thumb">
+                    <img src="{{ asset('assets/img/about/6.png') }}" alt="Thumb">
+                </div>
+                <!-- End Thumb -->
             </div>
         </div>
-    </section>
-
-
+    </div>
 @endsection
+
+@push('scripts')
+
+    <script>
+        window.onload = function () {
+            document.getElementById("myModal").style.display = "block";
+        };
+
+        document.querySelector(".close-btn").addEventListener("click", function () {
+            document.getElementById("myModal").style.display = "none";
+        });
+
+        window.onclick = function (event) {
+            let modal = document.getElementById("myModal");
+
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        };
+    </script>
+    @if(session('success'))
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'OK'
+            });
+        </script>
+    @endif
+   @if($errors->any())
+
+    @if(session('form_type') == 'popup')
+
+        <script>
+
+            document.getElementById("myModal").style.display = "block";
+
+        </script>
+
+    @else
+
+        <script>
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Validation Error',
+                text: '{{ $errors->first() }}',
+                confirmButtonText: 'OK'
+            });
+
+        </script>
+
+    @endif
+
+@endif
+@endpush

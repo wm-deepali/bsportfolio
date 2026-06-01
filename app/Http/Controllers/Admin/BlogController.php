@@ -32,6 +32,7 @@ class BlogController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:500',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'tags' => 'nullable|string|max:255',
         ]);
 
         $slug = $request->slug
@@ -78,6 +79,7 @@ class BlogController extends Controller
             'show_home' => $request->has('show_home') ? 1 : 0,
 
             'status' => $request->has('status') ? 1 : 0,
+            'tags' => $request->tags,
         ]);
 
         return redirect()
@@ -110,6 +112,7 @@ class BlogController extends Controller
             'meta_description' => 'nullable|string|max:500',
 
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'tags' => 'nullable|string|max:255',
         ]);
 
         $slug = $request->slug
@@ -163,6 +166,7 @@ class BlogController extends Controller
             'show_home' => $request->has('show_home') ? 1 : 0,
 
             'status' => $request->has('status') ? 1 : 0,
+            'tags' => $request->tags,
         ]);
 
         return redirect()

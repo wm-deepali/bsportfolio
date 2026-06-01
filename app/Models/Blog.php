@@ -13,6 +13,7 @@ class Blog extends Model
         'meta_title',
         'meta_description',
         'image',
+        'tags',
         'short_description',
         'content',
         'show_home',
@@ -25,12 +26,12 @@ class Blog extends Model
 
         static::creating(function ($blog) {
 
-            // ✅ Auto slug
+            // Auto slug
             if (empty($blog->slug)) {
                 $blog->slug = Str::slug($blog->title);
             }
 
-            // ✅ SEO fallback
+            // SEO fallback
             if (empty($blog->meta_title)) {
                 $blog->meta_title = $blog->title;
             }

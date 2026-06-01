@@ -3,197 +3,94 @@
 
 @section('content')
 
-
-    <section class="hp-about-hero">
-
-        <img src="https://corgan.ancorathemes.com/wp-content/uploads/2023/10/bg-hero-copyright.jpg" alt="">
-
-        <div class="hp-hero-overlay"></div>
-
+    <!-- Start Breadcrumb 
+            ============================================= -->
+    <div class="breadcrumb-area shadow dark bg-fixed text-center text-light"
+        style="background-image: url({{ asset('assets/img/banner/23.jpg') }});">
         <div class="container">
-
-            <div class="hp-hero-content">
-
-                <div class="hp-hero-subtitle">
-                    INSIGHTS
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                    <h1>Blog</h1>
+                    <ul class="breadcrumb">
+                        <li><a href="{{ route('home') }}"><i class="fas fa-home"></i> Home</a></li>
+                        <li class="active">Blog</li>
+                    </ul>
                 </div>
-
-                <h1 class="hp-hero-title">
-
-                    {{ $heroSection->heading ?? 'Latest From Our Blog' }}
-
-                </h1>
-
-                <p class="hp-hero-desc">
-
-                    {{ $heroSection->sub_heading ?? 'Stay updated with the latest trends, innovations, and insights in the world of plywood and interior design.' }}
-
-                </p>
-
             </div>
-
         </div>
+    </div>
+    <!-- End Breadcrumb -->
 
-    </section>
-
-    <!-- ========================= -->
-    <!-- BLOG LISTING SECTION -->
-    <!-- ========================= -->
-
-    <section class="blog-listing-section py-5">
+    <!-- Start Blog
+            ============================================= -->
+    <div class="blog-area full-blog blog-standard full-blog default-padding">
         <div class="container">
-            <div class="row g-4">
+            <div class="row">
+                <div class="blog-items">
 
-                @foreach($blogs as $blog)
-
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up">
-
-                        <div class="blog-card">
-
-                            <div class="blog-image">
-
-                                <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}">
-
-                                <div class="blog-date">
-
-                                    <span>
-                                        {{ $blog->created_at->format('d') }}
-                                    </span>
-
-                                    <small>
-                                        {{ $blog->created_at->format('M') }}
-                                    </small>
-
-                                </div>
-
-                            </div>
-
-                            <div class="blog-content">
-
-                                <div class="blog-meta">
-
-                                    <span>
-                                        <i class="fa-solid fa-tag"></i>
-                                        Blog
-                                    </span>
-
-                                </div>
-
-                                <h3 class="blog-card-title">
-
+                    @forelse($blogs as $blog)
+                        <div class="blog-content col-md-4">
+                            <div class="single-item item">
+                                <div class="thumb">
                                     <a href="{{ route('blog.details', $blog->slug) }}">
-
-                                        {{ $blog->title }}
-
+                                        <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}">
                                     </a>
+                                    <span class="post-formats">
+                                        <i class="fas fa-image"></i>
+                                    </span>
+                                </div>
 
-                                </h3>
+                                <div class="info">
+                                    @if($blog->tags)
+                                        <div class="cats">
+                                            @foreach(explode(',', $blog->tags) as $tag)
+                                                <a href="#">{{ trim($tag) }}</a>
+                                            @endforeach
+                                        </div>
+                                    @endif
 
-                                <p class="blog-text">
+                                    <h3>
+                                        <a href="{{ route('blog.details', $blog->slug) }}">
+                                            {{ $blog->title }}
+                                        </a>
+                                    </h3>
 
-                                    {{ \Illuminate\Support\Str::limit(strip_tags($blog->short_description), 120) }}
+                                    <p>
+                                        {{ $blog->short_description }}
+                                    </p>
 
-                                </p>
+                                    <div class="meta">
+                                        <ul>
+                                            <li>
+                                                <i class="fas fa-calendar-alt"></i>
+                                                {{ $blog->created_at->format('d M, Y') }}
+                                            </li>
+                                        </ul>
 
-                                <a href="{{ route('blog.details', $blog->slug) }}" class="blog-btn">
+                                        <a href="{{ route('blog.details', $blog->slug) }}">
+                                            Read More
+                                        </a>
+                                    </div>
 
-                                    <i class="fa-solid fa-arrow-right"></i>
-
-                                </a>
-
+                                </div>
                             </div>
-
                         </div>
-
-                    </div>
-
-                @endforeach
-
-            </div>
-
-            <!-- PAGINATION -->
-            <div class="row mt-5">
-                <div class="col-12 d-flex justify-content-center">
-
-                    <nav aria-label="Page navigation">
-
-                        <ul class="pagination custom-pagination">
-
-                            {{-- Previous --}}
-                            @if ($blogs->onFirstPage())
-
-                                <li class="page-item disabled">
-                                    <span class="page-link">
-                                        <i class="fa-solid fa-chevron-left"></i>
-                                    </span>
-                                </li>
-
-                            @else
-
-                                <li class="page-item">
-                                    <a class="page-link" href="{{ $blogs->previousPageUrl() }}">
-
-                                        <i class="fa-solid fa-chevron-left"></i>
-
-                                    </a>
-                                </li>
-
-                            @endif
-
-                            {{-- Page Numbers --}}
-                            @foreach ($blogs->getUrlRange(1, $blogs->lastPage()) as $page => $url)
-
-                                <li class="page-item {{ $page == $blogs->currentPage() ? 'active' : '' }}">
-
-                                    <a class="page-link" href="{{ $url }}">
-
-                                        {{ $page }}
-
-                                    </a>
-
-                                </li>
-
-                            @endforeach
-
-                            {{-- Next --}}
-                            @if ($blogs->hasMorePages())
-
-                                <li class="page-item">
-                                    <a class="page-link" href="{{ $blogs->nextPageUrl() }}">
-
-                                        <i class="fa-solid fa-chevron-right"></i>
-
-                                    </a>
-                                </li>
-
-                            @else
-
-                                <li class="page-item disabled">
-                                    <span class="page-link">
-                                        <i class="fa-solid fa-chevron-right"></i>
-                                    </span>
-                                </li>
-
-                            @endif
-
-                        </ul>
-
-                    </nav>
+                    @empty
+                        <div class="col-12 text-center">
+                            <p>No blogs found.</p>
+                        </div>
+                    @endforelse
 
                 </div>
+
+                <div class="col-12 mt-4">
+                    {{ $blogs->links() }}
+                </div>
+
             </div>
         </div>
-    </section>
+    </div>
+    <!-- End Blog -->
 
 
-
-
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100
-        });
-    </script>
 @endsection

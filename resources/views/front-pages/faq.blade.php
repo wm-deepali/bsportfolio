@@ -4,82 +4,65 @@
 @section('content')
 
 
-
-    <section class="hp-about-hero">
-
-        <img src="https://corgan.ancorathemes.com/wp-content/uploads/2023/10/bg-hero-copyright.jpg" alt="">
-
-        <div class="hp-hero-overlay"></div>
-
+    <!-- Start Breadcrumb 
+        ============================================= -->
+    <div class="breadcrumb-area shadow dark bg-fixed text-center text-light"
+        style="background-image: url({{ asset('assets/img/banner/23.jpg') }});">
         <div class="container">
-
-            <div class="hp-hero-content">
-
-                <div class="hp-hero-subtitle">FAQ</div>
-
-                <h1 class="hp-hero-title">
-
-                   {{ $heroSection->heading ?? 'Frequently Asked Questions' }}
-
-                </h1>
-
-                <p class="hp-hero-desc">
-
-                 {{ $heroSection->sub_heading ?? 'Find answers to common questions about Harsh Plywood products, orders, delivery, and installation
-                    support.' }}
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <section class="faq-section py-5">
-        <div class="col-md-8 mx-auto">
-            <div class="container">
-                <div class="row mb-4">
-                    <div class="col text-center">
-                        <h2 class="hp-section-title">Common Questions</h2>
-                        <p class="hp-section-desc">Browse answers to the most common questions about our plywood,
-                            laminates, delivery service, and project support.</p>
-                    </div>
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                    <h1>Faq</h1>
+                    <ul class="breadcrumb">
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li class="active">Faq</li>
+                    </ul>
                 </div>
-                <div class="accordion" id="faqAccordion">
+            </div>
+        </div>
+    </div>
+    <!-- End Breadcrumb -->
 
-                    @foreach($faqs as $key => $faq)
+    <!-- Start Team
+        ============================================= -->
+    <div class="faq-area default-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <!-- Start Faq -->
+                    <div class="acd-items acd-arrow">
+                        <div class="panel-group symb" id="accordion">
 
-                        <div class="accordion-item">
+                            @foreach($faqs as $key => $faq)
+                                <div class="panel panel-default">
 
-                            <h2 class="accordion-header" id="faqHeading{{ $key }}">
+                                    <div class="panel-heading">
+                                        <h4 class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#accordion" href="#ac{{ $faq->id }}">
 
-                                <button class="accordion-button faq-accordion-button collapsed" type="button"
-                                    data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ $key }}" aria-expanded="false"
-                                    aria-controls="faqCollapse{{ $key }}">
+                                                {{ $faq->question }}
+                                            </a>
+                                        </h4>
+                                    </div>
 
-                                    {{ $faq->question }}
+                                    <div id="ac{{ $faq->id }}" class="panel-collapse collapse {{ $key == 0 ? 'in' : '' }}">
 
-                                </button>
+                                        <div class="panel-body">
+                                            {!! $faq->answer !!}
+                                        </div>
 
-                            </h2>
+                                    </div>
 
-                            <div id="faqCollapse{{ $key }}" class="accordion-collapse collapse"
-                                aria-labelledby="faqHeading{{ $key }}" data-bs-parent="#faqAccordion">
-
-                                <div class="accordion-body">
-                                    {!! $faq->answer !!}
                                 </div>
-
-                            </div>
+                            @endforeach
 
                         </div>
 
-                    @endforeach
-
+                    </div>
+                    <!-- End Faq-->
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+    <!-- End Team -->
 
 @endsection

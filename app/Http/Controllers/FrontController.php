@@ -1,235 +1,54 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\AboutSection;
-use App\Models\Award;
 use App\Models\Blog;
-use App\Models\Brand;
-use App\Models\ContactEnquiry;
-use App\Models\ContactUs;
-use App\Models\Counter;
-use App\Models\HiStyleBrand;
-use App\Models\HiStyleCounter;
-use App\Models\HiStyleIntroFeature;
-use App\Models\HiStyleOffer;
-use App\Models\HiStylePage;
-use App\Models\HiStyleWhyChoose;
-use App\Models\HomePackageSection;
-use App\Models\HomeVideoSection;
-use App\Models\HrbBrand;
-use App\Models\HrbCounter;
-use App\Models\HrbEnquiry;
-use App\Models\HrbIntroFeature;
-use App\Models\HrbOffer;
-use App\Models\HrbPage;
-use App\Models\HrbWhyChoose;
 use App\Models\Page;
-use App\Models\Product;
-use App\Models\QuoteInquiry;
-use App\Models\Team;
 use Illuminate\Http\Request;
-use App\Models\HeroSlider;
 use App\Models\Faq;
-use App\Models\ProductCategory;
-use App\Models\Testimonial;
-use App\Models\HeroSection;
-use App\Models\SeoSetting;
-use App\Models\Gallery;
-use App\Models\GalleryCategory;
-use App\Models\HomeAboutSection;
-use App\Models\HomeAboutFeature;
-use App\Models\WhyChooseSection;
-use App\Models\WhyChooseFeature;
+use App\Models\Service;
+use App\Models\Event;
 use Illuminate\Support\Facades\Http;
+use App\Models\CallbackEnquiry;
+use App\Models\ServiceEnquiry;
+use App\Models\ContactEnquiry;
+use App\Models\EventEnquiry;
 
 class FrontController extends Controller
 {
     public function home(Request $request)
     {
-        $sliders = HeroSlider::where('status', 1)
-            ->orderBy('sort_order', 'asc')
-            ->get();
 
-        $categories = ProductCategory::withCount('products')
-            ->where('status', 1)
-            ->get();
-
-        $products = Product::where('status', 1)->get();
-
-        $testimonials = Testimonial::where('status', 1)->latest()->get();
-
-        $blogs = Blog::where('status', 1)
+        $services = Service::where('status', 1)
             ->where('show_home', 1)
             ->latest()
-            ->take(3)
+            ->take(6)
             ->get();
 
-        $brands = Brand::where('status', 1)
-            ->where('show_home', 1)
-            ->latest()
-            ->get();
-
-        $seo = SeoSetting::where('page_name', 'Home')->first();
-
-        $homeAboutSection = HomeAboutSection::first();
-
-        $homeAboutFeatures = HomeAboutFeature::latest()
-            ->get();
-
-        $counters = Counter::where('status', 1)
-            ->latest()
-            ->get();
-
-        $whyChooseSection = WhyChooseSection::first();
-
-        $whyChooseFeatures = WhyChooseFeature::latest()
-            ->get();
-
-        $videoSection = HomeVideoSection::first();
-
-        $packageSection = HomePackageSection::first();
-
-        return view(
-            'front-pages.home',
-            compact(
-                'sliders',
-                'categories',
-                'products',
-                'testimonials',
-                'blogs',
-                'brands',
-                'seo',
-                'homeAboutSection',
-                'homeAboutFeatures',
-                'counters',
-                'whyChooseSection',
-                'whyChooseFeatures',
-                'videoSection',
-                'packageSection'
-            )
-        );
+        return view('front-pages.home', compact('services'));
     }
 
 
     public function about(Request $request)
     {
-        $heroSection = HeroSection::where('page_name', 'About Us')->first();
-
-        $seo = SeoSetting::where('page_name', 'About Us')->first();
-
-        $introduction = AboutSection::where('type', 'introduction')
-            ->first();
-
-        $history = AboutSection::where('type', 'history')
-            ->first();
-
-        $mission = AboutSection::where('type', 'mission')
-            ->first();
-
-        $vision = AboutSection::where('type', 'vision')
-            ->first();
-
-        $team = Team::where('status', 1)
-            ->latest()
-            ->get();
-
-        return view(
-            'front-pages.about-us',
-            compact(
-                'heroSection',
-                'seo',
-                'introduction',
-                'history',
-                'mission',
-                'vision',
-                'team'
-            )
-        );
+        return view('front-pages.about-us');
     }
-
-    public function awards(Request $request)
-    {
-        $heroSection = HeroSection::where(
-            'page_name',
-            'Awards & Certifications'
-        )->first();
-
-        $seo = SeoSetting::where(
-            'page_name',
-            'Awards & Certifications'
-        )->first();
-
-        $awards = Award::where('status', 1)
-            ->latest()
-            ->get();
-
-        return view(
-            'front-pages.awards',
-            compact(
-                'heroSection',
-                'seo',
-                'awards'
-            )
-        );
-    }
-
-    public function products(Request $request)
-    {
-        $categories = ProductCategory::where('status', 1)->get();
-
-        $heroSection = HeroSection::where('page_name', 'Category Page')->first();
-
-        $seo = SeoSetting::where('page_name', 'Category Page')->first();
-
-        return view('front-pages.products', compact('categories', 'heroSection', 'seo'));
-    }
-
 
 
     public function gallery(Request $request)
     {
-        $heroSection = HeroSection::where('page_name', 'Gallery')->first();
-
-        $seo = SeoSetting::where('page_name', 'Gallery')->first();
-
-        $galleryCategories = GalleryCategory::where('status', 1)->get();
-
-        $galleries = Gallery::with('category')
-            ->where('status', 1)
-            ->latest()
-            ->get();
-
-        return view(
-            'front-pages.gallery',
-            compact(
-                'heroSection',
-                'seo',
-                'galleryCategories',
-                'galleries'
-            )
-        );
+        return view('front-pages.gallery');
     }
 
     public function blogs(Request $request)
     {
-        $heroSection = HeroSection::where('page_name', 'Blog')->first();
-
-        $seo = SeoSetting::where('page_name', 'Blog')->first();
-
         $blogs = Blog::where('status', 1)
             ->latest()
-            ->paginate(6);
+            ->paginate(9);
 
-        return view(
-            'front-pages.blogs',
-            compact(
-                'heroSection',
-                'seo',
-                'blogs'
-            )
-        );
+        return view('front-pages.blogs', compact('blogs'));
     }
-    public function blogDetails(Request $request, $slug)
+
+    public function blogDetails($slug)
     {
         $blog = Blog::where('slug', $slug)
             ->where('status', 1)
@@ -238,350 +57,26 @@ class FrontController extends Controller
         $recentBlogs = Blog::where('status', 1)
             ->where('id', '!=', $blog->id)
             ->latest()
-            ->take(5)
+            ->take(3)
             ->get();
 
-        return view(
-            'front-pages.blog-details',
-            compact(
-                'blog',
-                'recentBlogs'
-            )
-        );
+        return view('front-pages.blog-details', compact('blog', 'recentBlogs'));
     }
 
 
     public function faq(Request $request)
     {
         $faqs = Faq::where('status', 1)->latest()->get();
-
-        $heroSection = HeroSection::where('page_name', 'FAQ')->first();
-
-        $seo = SeoSetting::where('page_name', 'FAQ')->first();
-
-        return view('front-pages.faq', compact('faqs', 'heroSection', 'seo'));
+        return view('front-pages.faq', compact('faqs'));
     }
 
-
-    public function hrbPlywood(Request $request)
-    {
-        $hrb = HrbPage::first();
-
-        $introFeatures = HrbIntroFeature::where('status', 1)
-            ->get();
-
-        $whyChoose = HrbWhyChoose::where('status', 1)
-            ->latest()
-            ->get();
-
-        $counters = HrbCounter::where('status', 1)
-            ->latest()
-            ->get();
-
-        $brands = HrbBrand::where('status', 1)
-            ->latest()
-            ->get();
-
-
-        $offers = HrbOffer::where('status', 1)
-            ->latest()
-            ->get();
-
-
-        $seo = SeoSetting::where('page_name', 'HRB Plywood')->first();
-
-        return view(
-            'front-pages.hrb-plywood',
-            compact(
-                'hrb',
-                'introFeatures',
-                'whyChoose',
-                'counters',
-                'brands',
-                'offers',
-                'seo'
-            )
-        );
-    }
-
-    public function hiStylePlywood(Request $request)
-    {
-        $hrb = HiStylePage::first();
-
-        $introFeatures = HiStyleIntroFeature::where('status', 1)
-            ->get();
-
-        $whyChoose = HiStyleWhyChoose::where('status', 1)
-            ->latest()
-            ->get();
-
-        $counters = HiStyleCounter::where('status', 1)
-            ->latest()
-            ->get();
-
-        $brands = HiStyleBrand::where('status', 1)
-            ->latest()
-            ->get();
-
-
-        $offers = HiStyleOffer::where('status', 1)
-            ->latest()
-            ->get();
-
-
-        $seo = SeoSetting::where('page_name', 'Hi Style Plywood')->first();
-
-        return view(
-            'front-pages.hi-style-plywood',
-            compact(
-                'hrb',
-                'introFeatures',
-                'whyChoose',
-                'counters',
-                'brands',
-                'offers',
-                'seo'
-            )
-        );
-    }
-
-    public function brands(Request $request)
-    {
-        $heroSection = HeroSection::where('page_name', 'Brands')->first();
-
-        $seo = SeoSetting::where('page_name', 'Brands')->first();
-
-        $brands = Brand::where('status', 1)
-            ->where('show_brand_page', 1)
-            ->latest()
-            ->get();
-
-        return view(
-            'front-pages.brands',
-            compact(
-                'heroSection',
-                'seo',
-                'brands'
-            )
-        );
-    }
 
 
     public function contact(Request $request)
     {
-        $heroSection = HeroSection::where('page_name', 'Contact Us')->first();
-
-        $seo = SeoSetting::where('page_name', 'Contact Us')->first();
-
-        $contacts = ContactUs::where('status', 1)
-            ->latest()
-            ->get();
-
-        return view(
-            'front-pages.contact-us',
-            compact(
-                'heroSection',
-                'seo',
-                'contacts'
-            )
-        );
+        return view('front-pages.contact-us');
     }
 
-    public function productDetails($slug)
-    {
-        $category = ProductCategory::where('slug', $slug)
-            ->where('status', 1)
-            ->firstOrFail();
-
-        $categories = ProductCategory::where('status', 1)->get();
-
-        $products = Product::with('images')
-            ->where('category_id', $category->id)
-            ->where('status', 1)
-            ->get();
-
-        $seo = SeoSetting::where('page_name', 'Product Listing Page')->first();
-        $heroSection = HeroSection::where('page_name', 'Product Listing Page')->first();
-
-        return view(
-            'front-pages.product-details',
-            compact('category', 'categories', 'products', 'seo', 'heroSection')
-        );
-    }
-
-
-    public function contactEnquiry(Request $request)
-    {
-        $request->validate([
-
-            'name' => 'required|string|max:255',
-
-            'email' => 'required|email|max:255',
-
-            'phone' => 'required|digits_between:10,15',
-
-            'subject' => 'required|string|max:255',
-
-            'message' => 'required|string|max:2000',
-
-            'g-recaptcha-response' => 'required'
-
-        ], [
-
-            'name.required' => 'Name is required.',
-
-            'email.required' => 'Email is required.',
-
-            'email.email' => 'Enter valid email address.',
-
-            'phone.required' => 'Phone number is required.',
-
-            'phone.digits_between' => 'Enter valid phone number.',
-
-            'subject.required' => 'Subject is required.',
-
-            'message.required' => 'Message is required.',
-
-            'g-recaptcha-response.required' => 'Please verify captcha.'
-
-        ]);
-
-        // Verify Captcha
-        $response = Http::asForm()->post(
-            'https://www.google.com/recaptcha/api/siteverify',
-            [
-                'secret' => env('GOOGLE_RECAPTCHA_SECRET'),
-                'response' => $request->get('g-recaptcha-response'),
-                'remoteip' => request()->ip(),
-            ]
-        );
-
-        $captcha = $response->json();
-
-        if (!$captcha['success']) {
-
-            return back()
-                ->withErrors([
-                    'g-recaptcha-response' => 'Captcha verification failed.'
-                ])
-                ->withInput();
-        }
-
-        try {
-
-            ContactEnquiry::create([
-
-                'name' => $request->name,
-
-                'email' => $request->email,
-
-                'phone' => $request->phone,
-
-                'subject' => $request->subject,
-
-                'message' => $request->message,
-
-            ]);
-
-            return redirect()
-                ->back()
-                ->with('success', 'Your enquiry has been submitted successfully.');
-
-        } catch (\Exception $e) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with('error', 'Something went wrong. Please try again.');
-        }
-    }
-
-    public function hrbEnquiry(Request $request)
-    {
-        $request->validate([
-
-            'name' => 'required|string|max:255',
-
-            'email' => 'required|email|max:255',
-
-            'phone' => 'required|digits_between:10,15',
-
-            'subject' => 'required|string|max:255',
-
-            'message' => 'required|string|max:3000',
-
-            'g-recaptcha-response' => 'required'
-
-        ], [
-
-            'name.required' => 'Name field is required.',
-
-            'email.required' => 'Email field is required.',
-
-            'email.email' => 'Please enter a valid email.',
-
-            'phone.required' => 'Phone number is required.',
-
-            'phone.digits_between' => 'Please enter a valid phone number.',
-
-            'subject.required' => 'Subject field is required.',
-
-            'message.required' => 'Message field is required.',
-
-            'g-recaptcha-response.required' => 'Please verify captcha.'
-
-        ]);
-
-        // Verify Google Captcha
-        $response = Http::asForm()->post(
-            'https://www.google.com/recaptcha/api/siteverify',
-            [
-                'secret' => env('GOOGLE_RECAPTCHA_SECRET'),
-                'response' => $request->get('g-recaptcha-response'),
-                'remoteip' => request()->ip(),
-            ]
-        );
-
-        $captcha = $response->json();
-
-        if (!$captcha['success']) {
-
-            return redirect()
-                ->back()
-                ->withErrors([
-                    'g-recaptcha-response' => 'Captcha verification failed.'
-                ])
-                ->withInput();
-        }
-
-        try {
-
-            HrbEnquiry::create([
-
-                'name' => $request->name,
-
-                'email' => $request->email,
-
-                'phone' => $request->phone,
-
-                'subject' => $request->subject,
-
-                'message' => $request->message,
-
-            ]);
-
-            return redirect()
-                ->back()
-                ->with('success', 'Your enquiry has been submitted successfully.');
-
-        } catch (\Exception $e) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with('error', 'Something went wrong. Please try again later.');
-        }
-    }
 
 
     public function dynamicPage($slug)
@@ -594,85 +89,221 @@ class FrontController extends Controller
     }
 
 
-    public function quoteInquiry(Request $request)
+    public function events(Request $request)
     {
-        $request->validate([
+        $events = Event::where('status', 1)
+            ->orderBy('event_date', 'desc')
+            ->get();
 
-            'name' => 'required|string|max:255',
+        return view('front-pages.events', compact('events'));
+    }
 
+    public function fdInvestmentCalculator(Request $request)
+    {
+        return view('front-pages.fd-investment-calculator');
+    }
+
+    public function sipCalculator(Request $request)
+    {
+        return view('front-pages.sip-calculator');
+    }
+
+    public function services(Request $request)
+    {
+        $services = Service::where('status', 1)
+            ->latest()
+            ->get();
+
+        return view('front-pages.services', compact('services'));
+    }
+
+    public function serviceDetails(Request $request, $slug)
+    {
+        $service = Service::where('slug', $slug)
+            ->where('status', 1)
+            ->firstOrFail();
+
+        $otherServices = Service::where('status', 1)
+            // ->where('id', '!=', $service->id)
+            ->latest()
+            ->get();
+
+        return view('front-pages.service-details', compact('service', 'otherServices'));
+    }
+
+    public function callbackEnquiry(Request $request)
+    {
+        $rules = [
+            'name' => 'required|string|max:100',
             'email' => 'required|email|max:255',
+            'phone' => 'required|digits_between:10,15',
+            'g-recaptcha-response' => 'required',
+        ];
 
-            'mobile' => 'required|digits_between:10,15',
+        if ($request->form_type == 'popup') {
 
-            'message' => 'required|string|max:3000',
+            $rules['country'] = 'nullable|string|max:100';
+            $rules['state'] = 'nullable|string|max:100';
+            $rules['city'] = 'nullable|string|max:100';
+            $rules['message'] = 'nullable|string|max:1000';
+        }
 
-            'g-recaptcha-response' => 'required'
+        $request->validate($rules);
 
-        ], [
-
-            'name.required' => 'Name field is required.',
-
-            'email.required' => 'Email field is required.',
-
-            'email.email' => 'Please enter a valid email.',
-
-            'mobile.required' => 'Mobile number is required.',
-
-            'mobile.digits_between' => 'Please enter a valid mobile number.',
-
-            'message.required' => 'Message field is required.',
-
-            'g-recaptcha-response.required' => 'Please verify captcha.'
-
-        ]);
-
-        // Verify Google Captcha
+        // Verify Captcha
         $response = Http::asForm()->post(
             'https://www.google.com/recaptcha/api/siteverify',
             [
                 'secret' => env('GOOGLE_RECAPTCHA_SECRET'),
                 'response' => $request->get('g-recaptcha-response'),
-                'remoteip' => request()->ip(),
+                'remoteip' => $request->ip(),
             ]
         );
 
         $captcha = $response->json();
 
-        if (!$captcha['success']) {
+        if (!isset($captcha['success']) || !$captcha['success']) {
 
-            return redirect()
-                ->back()
+            return back()
                 ->withErrors([
                     'g-recaptcha-response' => 'Captcha verification failed.'
                 ])
                 ->withInput();
         }
 
-        try {
+        CallbackEnquiry::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'country' => $request->country,
+            'state' => $request->state,
+            'city' => $request->city,
+            'message' => $request->message,
+            'form_type' => $request->form_type,
+        ]);
 
-            QuoteInquiry::create([
+        return back()->with(
+            'success',
+            'Thank you! We will contact you soon.'
+        );
+    }
 
+    public function serviceEnquiry(Request $request)
+    {
+        $request->validate([
+            'service_id' => 'required|exists:services,id',
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|digits_between:10,15',
+            'message' => 'nullable|string|max:1000',
+            'g-recaptcha-response' => 'required',
+        ]);
+
+        $response = Http::asForm()->post(
+            'https://www.google.com/recaptcha/api/siteverify',
+            [
+                'secret' => env('GOOGLE_RECAPTCHA_SECRET'),
+                'response' => $request->get('g-recaptcha-response'),
+                'remoteip' => $request->ip(),
+            ]
+        );
+
+        $captcha = $response->json();
+
+        if (!isset($captcha['success']) || !$captcha['success']) {
+
+            return back()
+                ->withErrors([
+                    'g-recaptcha-response' => 'Captcha verification failed.'
+                ])
+                ->withInput();
+        }
+
+        ServiceEnquiry::create([
+            'service_id' => $request->service_id,
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'message' => $request->message,
+        ]);
+
+        return redirect()
+            ->back()
+            ->with(
+                'success',
+                'Thank you! Your enquiry has been submitted successfully.'
+            );
+    }
+
+
+    public function contactEnquiry(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|digits_between:10,15',
+
+            'country' => 'nullable|string|max:100',
+            'state' => 'nullable|string|max:100',
+            'city' => 'nullable|string|max:100',
+
+            'message' => 'nullable|string|max:1000',
+
+            'g-recaptcha-response' => 'required',
+        ]);
+
+        $response = Http::asForm()->post(
+            'https://www.google.com/recaptcha/api/siteverify',
+            [
+                'secret' => env('GOOGLE_RECAPTCHA_SECRET'),
+                'response' => $request->get('g-recaptcha-response'),
+                'remoteip' => $request->ip(),
+            ]
+        );
+
+        $captcha = $response->json();
+
+        if (!isset($captcha['success']) || !$captcha['success']) {
+
+            return back()
+                ->withErrors([
+                    'g-recaptcha-response' => 'Captcha verification failed.'
+                ])
+                ->withInput();
+        }
+
+        if ($request->filled('event_id')) {
+
+            EventEnquiry::create([
+                'event_id' => $request->event_id,
                 'name' => $request->name,
-
                 'email' => $request->email,
-
-                'mobile' => $request->mobile,
-
+                'phone' => $request->phone,
+                'country' => $request->country,
+                'state' => $request->state,
+                'city' => $request->city,
                 'message' => $request->message,
-
             ]);
 
-            return redirect()
-                ->back()
-                ->with('success', 'Your quote inquiry has been submitted successfully.');
+        } else {
 
-        } catch (\Exception $e) {
+            ContactEnquiry::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'country' => $request->country,
+                'state' => $request->state,
+                'city' => $request->city,
+                'message' => $request->message,
+            ]);
 
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with('error', 'Something went wrong. Please try again later.');
         }
+
+
+        return back()->with(
+            'success',
+            'Thank you! We will contact you shortly.'
+        );
     }
 
 }

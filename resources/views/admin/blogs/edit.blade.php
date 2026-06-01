@@ -80,6 +80,24 @@
                             @enderror
                         </div>
 
+                        <div class="form-group mt-3">
+    <label>Tags</label>
+
+    <input type="text"
+           name="tags"
+           class="form-control @error('tags') is-invalid @enderror"
+           value="{{ old('tags', $blog->tags) }}"
+           placeholder="Business, Assets, Finance">
+
+    <small class="text-muted">
+        Enter comma separated tags.
+    </small>
+
+    @error('tags')
+        <span class="text-danger">{{ $message }}</span>
+    @enderror
+</div>
+
                         <!-- Image -->
                         <div class="form-group mt-3">
                             <label>Image</label>

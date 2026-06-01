@@ -16,22 +16,24 @@ return new class extends Migration
 
             $table->string('slug')->unique();
 
-            // ✅ SEO Fields
+            // SEO Fields
             $table->string('meta_title')->nullable();
             $table->text('meta_description')->nullable();
 
             $table->string('image')->nullable();
 
+            // Blog Tags (comma separated)
+            $table->string('tags')->nullable();
+
             $table->text('short_description')->nullable();
 
             $table->longText('content');
 
-            $table->boolean('show_home')->default(0);
+            $table->boolean('show_home')->default(false);
 
-            $table->boolean('status')->default(1);
+            $table->boolean('status')->default(true);
 
             $table->timestamps();
-
         });
     }
 

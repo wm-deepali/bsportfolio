@@ -2,63 +2,38 @@
 
 @section('content')
 
-    {{-- HERO SECTION --}}
-    <section class="hp-about-hero">
+<!-- Start Breadcrumb -->
+<div class="breadcrumb-area shadow dark bg-fixed text-center text-light"
+     style="background-image: url({{ asset('assets/img/banner/23.jpg') }});">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <h1>{{ $page->title }}</h1>
 
-        <img src="https://corgan.ancorathemes.com/wp-content/uploads/2023/10/bg-hero-copyright.jpg"
-             alt="{{ $page->title }}">
+                <ul class="breadcrumb">
+                    <li>
+                        <a href="{{ url('/') }}">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="active">{{ $page->title }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Breadcrumb -->
 
-        <div class="hp-hero-overlay"></div>
+<div class="default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
 
-        <div class="container">
-
-            <div class="hp-hero-content">
-
-                <div class="hp-hero-subtitle">
-
-                    {{ $page->title }}
-
-                </div>
-
-                <h1 class="hp-hero-title">
-
-                    {{ $page->title }}
-
-                </h1>
-
-                <p class="hp-hero-desc">
-
-                    {{ $page->meta_description }}
-
-                </p>
+                {!! $page->content !!}
 
             </div>
-
         </div>
-
-    </section>
-
-    {{-- PAGE CONTENT --}}
-    <section class="py-5">
-
-        <div class="container">
-
-            <div class="row">
-
-                <div class="col-lg-10 mx-auto">
-
-                    <div class="dynamic-page-wrapper">
-
-                        {!! $page->content !!}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
+    </div>
+</div>
 
 @endsection

@@ -19,43 +19,16 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $totalProducts = Product::count();
-
-        $totalCategories = ProductCategory::count();
-
         $totalBlogs = Blog::count();
 
         $totalFaqs = Faq::count();
 
-        $totalGalleryImages = Gallery::count();
-
-        $totalGalleryCategories = GalleryCategory::count();
-
-        $totalHeroSliders = HeroSlider::count();
-
-        $totalTestimonials = Testimonial::count();
-
-        $totalAwards = Award::count();
-
-        $totalTeamMembers = AboutSection::where('type', 'team')
-            ->count();
-
-        $totalEnquiries = 0;
 
         return view(
             'admin.dashboard.index',
             compact(
-                'totalProducts',
-                'totalCategories',
                 'totalBlogs',
                 'totalFaqs',
-                'totalGalleryImages',
-                'totalGalleryCategories',
-                'totalHeroSliders',
-                'totalTestimonials',
-                'totalAwards',
-                'totalTeamMembers',
-                'totalEnquiries'
             )
         );
     }

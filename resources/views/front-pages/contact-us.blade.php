@@ -3,325 +3,271 @@
 
 @section('content')
 
-
-    <section class="hp-about-hero">
-
-        <img src="https://corgan.ancorathemes.com/wp-content/uploads/2023/10/bg-hero-copyright.jpg" alt="">
-
-        <div class="hp-hero-overlay"></div>
-
+    <!-- Start Breadcrumb 
+                        ============================================= -->
+    <div class="breadcrumb-area shadow dark bg-fixed text-center text-light"
+        style="background-image: url({{ asset('assets/img/banner/23.jpg') }});">
         <div class="container">
-
-            <div class="hp-hero-content">
-
-                <div class="hp-hero-subtitle">Contact us</div>
-
-                <h1 class="hp-hero-title">
-
-                    {{ $heroSection->heading ?? 'Contact Harsh Plywood' }}
-
-                </h1>
-
-                <p class="hp-hero-desc">
-
-                    {{ $heroSection->sub_heading ?? 'Reach out for plywood, laminates, hardware, or interior project support.' }}
-
-                </p>
-
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                    <h1>Contact Us</h1>
+                    <ul class="breadcrumb">
+                        <li><a href="{{ route('home') }}"><i class="fas fa-home"></i> Home</a></li>
+                        <li class="active">Contact</li>
+                    </ul>
+                </div>
             </div>
-
         </div>
+    </div>
+    <!-- End Breadcrumb -->
 
-    </section>
-
-
-
-
-    <section class="contact-page-section">
+    <!-- Start Contact Area
+                        ============================================= -->
+    <div class="contact-area default-padding">
         <div class="container">
-            <!-- <div class="row mb-5">
-                                <div class="col text-center">
-                                    <span class="section-subtitle">Contact Us</span>
-                                    <h2 class="section-title">Multiple locations, one quick way to reach us</h2>
-                                    <p class="section-desc">Choose the nearest Harsh Plywood address and view the map, or send us a quick enquiry using the form below.</p>
-                                </div>
-                            </div> -->
-
-            <div class="row gy-4">
-
-                @foreach($contacts as $index => $contact)
-
-                    <div class="col-12">
-
-                        <div class="address-card p-4 bg-white rounded-4 shadow-sm">
-
-                            <div class="row g-4 align-items-center">
-
-                                <div class="col-lg-5">
-
-                                    <span class="address-label">
-
-                                        {{ $contact->type }}
-
+            <div class="row">
+                <div class="contact-items bg-contain" style="background-image: url({{ asset('assets/img/map.svg') }});">
+                    <div class="col-md-4 address">
+                        <div class="address-items">
+                            <ul class="info">
+                                <li>
+                                    <h4>Office Location</h4>
+                                    <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+                                    <span>278/53, Aishbagh Road,
+                                        Lucknow - 226004, U.P, India</span>
+                                </li>
+                                <!--  <li>
+                                                        <h4>Ph.No:</h4>
+                                                        <div class="icon"><i class="fas fa-phone"></i></div> 
+                                                        <span>(+91)-9450095476</span>
+                                                    </li> -->
+                                <li>
+                                    <h4>Mob.No:</h4>
+                                    <div class="icon"><i class="fas fa-phone"></i></div>
+                                    <span>
+                                        <a href="tel:+919839900475">
+                                            (+91)-9839900475
+                                        </a>
                                     </span>
-
-                                    <h3>
-
-                                        {{ $contact->title }}
-
-                                    </h3>
-
-                                    <p>
-
-                                        {{ $contact->description }}
-
-                                    </p>
-
-                                    <ul class="contact-list list-unstyled">
-
-                                        <li>
-                                            <i class="fa-solid fa-location-dot"></i>
-
-                                            {{ $contact->address }}
-                                        </li>
-
-                                        <li>
-                                            <i class="fa-solid fa-phone"></i>
-
-                                            {{ $contact->phone }}
-                                        </li>
-
-                                        <li>
-                                            <i class="fa-regular fa-envelope"></i>
-
-                                            {{ $contact->email }}
-                                        </li>
-
-                                        <li>
-                                            <i class="fa-solid fa-clock"></i>
-
-                                            {{ $contact->timing }}
-                                        </li>
-
-                                    </ul>
-
-                                </div>
-
-                                <div class="col-lg-7">
-
-                                    <div class="map-frame ratio ratio-16x9 rounded-4 overflow-hidden">
-
-                                        {!! $contact->map_iframe !!}
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
+                                </li>
+                                <li class="whatsapp-blink">
+                                    <h4>WhatsApp:</h4>
+                                    <div class="icon"><i class="fab fa-whatsapp"></i></div>
+                                    <span>
+                                        <a href="https://wa.me/919839900475" target="_blank">
+                                            (+91)-9839900475
+                                        </a>
+                                    </span>
+                                </li>
+                                <li>
+                                    <h4>Email</h4>
+                                    <div class="icon"><i class="fas fa-envelope-open"></i> </div>
+                                    <span>info@bsportfolio.com, Bspprtfolioluc@gmail.com</span>
+                                </li>
+                            </ul>
                         </div>
-
                     </div>
-
-                @endforeach
-
-            </div>
-
-
-            <div class="row mt-5">
-                <div class="col-lg-8 mx-auto">
-                    <div class="enquiry-form p-4 p-lg-5 bg-white rounded-4 shadow-sm">
+                    <div class="col-md-8 contact-form">
+                        <h2>Let's talk about your idea</h2>
+                        <p>
+                            Connect with Us for Tailored Financial Solutions. Our dedicated team is ready to guide you
+                            toward your financial goals and provide expert assistance across a spectrum of services.
+                        </p>
                         @if(session('success'))
-
-                            <div class="alert alert-success alert-dismissible fade show">
-
+                            <div class="alert alert-success">
                                 {{ session('success') }}
-
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-
                             </div>
-
                         @endif
-
-                        @if ($errors->any())
-
-                            <div class="alert alert-danger alert-dismissible fade show">
-
-                                <ul class="mb-0">
-
-                                    @foreach ($errors->all() as $error)
-
-                                        <li>{{ $error }}</li>
-
-                                    @endforeach
-
-                                </ul>
-
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-
-                            </div>
-
-                        @endif
-                        <h3 class="mb-3">Quick Enquiry</h3>
-                        <p class="mb-4">Send your details below and our team will contact you with a quote and next
-                            steps.</p>
-
-                        <form id="contactForm" method="POST" action="{{ route('contact.enquiry') }}">
-
+                        <form action="{{ route('contact.enquiry') }}" method="POST" class="contact-form">
                             @csrf
 
-                            <div class="row g-3">
+                            <input type="hidden" name="event_id" value="{{ request('event_id') }}">
 
+
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="form-group">
+                                        <input class="form-control" id="name" name="name" placeholder="Name" type="text"
+                                            value="{{ old('name') }}">
+
+                                        @error('name')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input class="form-control" id="email" name="email" placeholder="Email*"
+                                            type="email" value="{{ old('email') }}">
 
-                                    <input type="text" name="name" class="form-control @error('name') is-invalid @enderror"
-                                        placeholder="Your Name *" value="{{ old('name') }}">
-
-                                    @error('name')
-
-                                        <div class="invalid-feedback">
-
-                                            {{ $message }}
-
-                                        </div>
-
-                                    @enderror
-
+                                        @error('email')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div>
                                 </div>
-
                                 <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input class="form-control" id="phone" name="phone" placeholder="Phone" type="text"
+                                            value="{{ old('phone') }}">
 
-                                    <input type="email" name="email"
-                                        class="form-control @error('email') is-invalid @enderror" placeholder="Your Email *"
-                                        value="{{ old('email') }}">
-
-                                    @error('email')
-
-                                        <div class="invalid-feedback">
-
-                                            {{ $message }}
-
-                                        </div>
-
-                                    @enderror
-
+                                        @error('phone')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div>
                                 </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
 
-                                <div class="col-md-6">
+                                        <select class="form-control" id="country" name="country"
+                                            style="height:50px;border-radius:0;box-shadow:none;border:1px solid #e7e7e7;color:#555;">
 
-                                    <input type="text" name="phone"
-                                        class="form-control @error('phone') is-invalid @enderror"
-                                        placeholder="Phone Number *" value="{{ old('phone') }}">
+                                            <option value="">Select Country</option>
 
-                                    @error('phone')
+                                            <option value="India" {{ old('country') == 'India' ? 'selected' : '' }}>
+                                                India
+                                            </option>
 
-                                        <div class="invalid-feedback">
+                                        </select>
 
-                                            {{ $message }}
-
-                                        </div>
-
-                                    @enderror
-
-                                </div>
-
-                                <div class="col-md-6">
-
-                                    <input type="text" name="subject"
-                                        class="form-control @error('subject') is-invalid @enderror" placeholder="Subject *"
-                                        value="{{ old('subject') }}">
-
-                                    @error('subject')
-
-                                        <div class="invalid-feedback">
-
-                                            {{ $message }}
-
-                                        </div>
-
-                                    @enderror
-
-                                </div>
-
-                                <div class="col-12">
-
-                                    <textarea name="message" rows="5"
-                                        class="form-control @error('message') is-invalid @enderror"
-                                        placeholder="Message *">{{ old('message') }}</textarea>
-
-                                    @error('message')
-
-                                        <div class="invalid-feedback">
-
-                                            {{ $message }}
-
-                                        </div>
-
-                                    @enderror
-
-                                </div>
-
-                                {{-- Google Captcha --}}
-                                <div class="col-12">
-
-                                    <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}">
+                                        @error('country')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
 
                                     </div>
-
-                                    @error('g-recaptcha-response')
-
-                                        <small class="text-danger d-block mt-2">
-
-                                            {{ $message }}
-
-                                        </small>
-
-                                    @enderror
-
                                 </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
 
-                                <div class="col-12 text-end">
+                                        <select class="form-control" id="state" name="state"
+                                            style="height:50px;border-radius:0;box-shadow:none;border:1px solid #e7e7e7;color:#555;">
 
-                                    <button type="submit" class="btn btn-primary px-4 py-2">
+                                            <option value="">Select State</option>
 
-                                        Submit Enquiry
+                                            <option value="Uttar Pradesh" {{ old('state') == 'Uttar Pradesh' ? 'selected' : '' }}>
+                                                Uttar Pradesh
+                                            </option>
 
-                                    </button>
+                                            <option value="Maharashtra" {{ old('state') == 'Maharashtra' ? 'selected' : '' }}>
+                                                Maharashtra
+                                            </option>
 
+                                            <option value="Bihar" {{ old('state') == 'Bihar' ? 'selected' : '' }}>
+                                                Bihar
+                                            </option>
+
+                                            <option value="Punjab" {{ old('state') == 'Punjab' ? 'selected' : '' }}>
+                                                Punjab
+                                            </option>
+
+                                        </select>
+
+                                        @error('state')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+
+                                    </div>
                                 </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
 
+                                        <select class="form-control" id="city" name="city"
+                                            style="height:50px;border-radius:0;box-shadow:none;border:1px solid #e7e7e7;color:#555;">
+
+                                            <option value="">Select City</option>
+
+                                            <option value="Lucknow" {{ old('city') == 'Lucknow' ? 'selected' : '' }}>
+                                                Lucknow
+                                            </option>
+
+                                            <option value="Noida" {{ old('city') == 'Noida' ? 'selected' : '' }}>
+                                                Noida
+                                            </option>
+
+                                            <option value="Kanpur" {{ old('city') == 'Kanpur' ? 'selected' : '' }}>
+                                                Kanpur
+                                            </option>
+
+                                            <option value="Delhi" {{ old('city') == 'Delhi' ? 'selected' : '' }}>
+                                                Delhi
+                                            </option>
+
+                                        </select>
+
+                                        @error('city')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+
+                                    </div>
+                                </div>
                             </div>
 
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="form-group comments">
+                                        <textarea class="form-control" id="comments" name="message"
+                                            placeholder="Tell Us About Project *">{{ old('message') }}</textarea>
+
+                                        @error('message')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="form-group">
+
+                                        <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}">
+                                        </div>
+
+                                        @error('g-recaptcha-response')
+                                            <small class="text-danger">
+                                                {{ $message }}
+                                            </small>
+                                        @enderror
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <button type="submit" name="submit" id="submit">
+                                        Send Message <i class="fa fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Alert Message -->
+                            <div class="col-md-12 alert-notification">
+                                <div id="message" class="alert-msg"></div>
+                            </div>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+    <!-- End Contact Area -->
 
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    @if ($errors->any() || session('success'))
+    <!-- Start Google Maps 
+                        ============================================= -->
+    <div class="maps-area">
+        <div class="container-full">
+            <div class="row">
+                <div class="google-maps">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.969462766886!2d80.91105897432233!3d26.84092356317411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfdce94254e7d%3A0x17672f68ab3a3f30!2s278%2F54%2C%20Aishbagh%20Rd%2C%20Moti%20Nagar%2C%20Rajendra%20Nagar%2C%20Lucknow%2C%20Uttar%20Pradesh%20226005!5e0!3m2!1sen!2sin!4v1690826117036!5m2!1sen!2sin"
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Google Maps -->
 
-        <script>
-
-            window.addEventListener('load', function () {
-
-                const formSection =
-                    document.getElementById('contactForm');
-
-                if (formSection) {
-
-                    formSection.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
-
-                }
-
-            });
-
-        </script>
-
-    @endif
 
 @endsection
